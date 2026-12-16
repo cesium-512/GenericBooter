@@ -57,6 +57,10 @@ config BOARD_IMX53_USBARMORY
 	bool "Inverse Path USB armory MkI"
 	depends on PROC_CORTEX_A8
 
+config BOARD_S5PC110
+	bool "Samsung Wave (S5PC110)"
+	depends on PROC_CORTEX_A8
+
 endchoice
 
 choice

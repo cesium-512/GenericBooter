@@ -23,6 +23,7 @@ platname-$(CONFIG_BOARD_HPTOUCHPAD)		+= "HP-TouchPad"
 platname-$(CONFIG_BOARD_HTC_HD2)		+= "HTC-HD2"
 platname-$(CONFIG_BOARD_BCM2836)		+= "BCM2836"
 platname-$(CONFIG_BOARD_IMX53_USBARMORY)	+= "IMX53-USBarmory"
+platname-$(CONFIG_BOARD_S5PC110)		+= "SamsungWave-S5PC110"
 
 export platname-y := $(platname-y)
 
@@ -31,7 +32,7 @@ KBUILD_CFLAGS	+=-fstack-protector -DBUILD_STYLE=\"DEVELOPMENT\" -DBUILD_TAG=\"$(
 
 # Little endian
 KBUILD_CPPFLAGS	+= -mlittle-endian
-AS		+= -EL
+AS		+= -EL -meabi=5
 LD		+= -EL -nostdlib
 
 comma = ,
@@ -54,6 +55,7 @@ textofs-$(CONFIG_BOARD_HPTOUCHPAD)	:= 0x44000040
 textofs-$(CONFIG_BOARD_HTC_HD2)		:= 0x11808000
 textofs-$(CONFIG_BOARD_BCM2836)		:= 0x00008000
 textofs-$(CONFIG_BOARD_IMX53_USBARMORY)	:= 0x74000040
+textofs-$(CONFIG_BOARD_S5PC110)		:= 0x22008000
 
 
 export TEXT_OFFSET := $(textofs-y)
@@ -86,5 +88,6 @@ core-$(CONFIG_BOARD_HPTOUCHPAD)		+= arch/arm/plat-hptouchpad/
 core-$(CONFIG_BOARD_HTC_HD2)		+= arch/arm/plat-htchd2/
 core-$(CONFIG_BOARD_BCM2836)		+= arch/arm/plat-bcm2836/
 core-$(CONFIG_BOARD_IMX53_USBARMORY)	+= arch/arm/plat-imx53usbarmory/
+core-$(CONFIG_BOARD_S5PC110)		+= arch/arm/plat-s5pc110/
 
 core-y				+= arch/arm/common/
