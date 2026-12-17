@@ -30,7 +30,7 @@
 #include "genboot.h"
 #include <stdarg.h>
 #include <stdio.h>
-#include "uart.h"
+#include "msmuart.h"
 
 
 #define barrier()               __asm__ __volatile__("": : :"memory");
@@ -52,8 +52,8 @@
 #define readl(a) (*REG32(a))
 
 
-extern void S5P_console_init(void);
-extern void S5P_console_putchar(char);
+extern void Msm_console_init(void);
+extern void Msm_console_putchar(char);
 
 /**
  * uart_putc
@@ -84,7 +84,7 @@ int uart_getchar(void)
 
 static void putc_wrapper(void *p, char c)
 {
-    S5P_console_putchar(c);
+    Msm_console_putchar(c);
 }
 
 /**
